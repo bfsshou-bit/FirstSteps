@@ -1,9 +1,14 @@
-# Jellyfin Music Player
+# FirstSteps Jellyfin Music Player
 
-An interactive Rust terminal player for searching and playing music from a
-Jellyfin library.
+An interactive Rust terminal player for searching and playing music from a Jellyfin library.
 
 ## Setup
+
+### Requirements
+
+- Rust 1.85 or newer, providing `rustc` and `cargo` (the project uses Rust
+  edition 2024). See the [official Rust installation guide](https://www.rust-lang.org/tools/install).
+- Access to a [Jellyfin](https://jellyfin.org/) server.
 
 Run the player from the project directory:
 
@@ -11,13 +16,18 @@ Run the player from the project directory:
 cargo run
 ```
 
-Enter your Jellyfin server URL and username when prompted. The password is
-masked while you type; Backspace edits it and Escape cancels sign-in. Use HTTPS
-when sending credentials over an untrusted network.
+or build the binary file:
+
+```powershell
+cargo build --release
+```
+
+Enter your Jellyfin server URL username, and password Escape cancels sign-in. Use HTTPS when sending
+credentials over an untrusted network.
 
 ## Searching and playback
 
-Choose tracks or playlists, then enter a search term or press Enter to browse.
+Choose `t` tracks or `p` playlists, then enter a search term or press Enter to browse.
 Use `n` for the next results page, `s` to start another search, or `q` to quit.
 
 - Selecting a track queues the whole library, starting with that track and
@@ -25,8 +35,7 @@ Use `n` for the next results page, `s` to start another search, or `q` to quit.
 - Selecting a playlist plays its audio tracks in playlist order.
 - Tracks are downloaded to a temporary file before playback; the file is
   removed automatically afterward.
-- The playback screen shows a terminal-width progress bar and up to three
-  upcoming tracks with their artists.
+
 
 ### Playback controls
 
@@ -38,8 +47,7 @@ Use `n` for the next results page, `s` to start another search, or `q` to quit.
 | `s` | Shuffle the remaining queue without interrupting playback |
 | `q` or Escape | Stop playback |
 
-The player shows the shuffle control when at least two tracks remain. On the
-first queued track, `b` replays the current track.
+
 
 ## Dependency credits
 
@@ -54,6 +62,8 @@ The following direct dependencies are used by the project:
 - [serde](https://crates.io/crates/serde) — serialization and deserialization.
 - [tempfile](https://crates.io/crates/tempfile) — temporary files for audio
   playback.
+- [winresource](https://crates.io/crates/winresource) — embeds the Windows
+  application icon during builds (Windows-only build dependency).
 - [serde_json](https://crates.io/crates/serde_json) — JSON handling in tests
   (development dependency).
 
