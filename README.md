@@ -22,7 +22,7 @@ or build the binary file:
 cargo build --release
 ```
 
-or download the build from [Releases] (https://github.com/bfsshou-bit/FirstSteps/releases)
+or download the build from [Releases](https://github.com/bfsshou-bit/FirstSteps/releases)
 
 Enter your Jellyfin server URL username, and password Escape cancels sign-in. Use HTTPS when sending
 credentials over an untrusted network.
